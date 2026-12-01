@@ -1,0 +1,109 @@
+{
+	"title": "Community challenges",
+	"subtitle": "Challenges created and shared by teachers. Play, download, rate and comment on them.",
+	"tabs": {
+		"explore": "Explore",
+		"mine": "My challenges"
+	},
+	"filters": {
+		"search": "Search by title or statement",
+		"category": "Category",
+		"difficulty": "Difficulty",
+		"scene": "Character",
+		"sort": "Sort by",
+		"all": "All",
+		"allScenes": "All",
+		"clear": "Clear filters"
+	},
+	"sorts": {
+		"recent": "Most recent",
+		"popular": "Most popular",
+		"rating": "Best rated"
+	},
+	"categories": {
+		"basicMoves": "Basic moves",
+		"procedures": "Procedures",
+		"repetitions": "Repetitions",
+		"alternatives": "Alternatives",
+		"sensors": "Sensors",
+		"values": "Values"
+	},
+	"difficulties": {
+		"introductory": "Introductory",
+		"intermediate": "Intermediate",
+		"advanced": "Advanced"
+	},
+	"results_one": "{{count}} challenge",
+	"results_other": "{{count}} challenges",
+	"empty": "No challenges match your search.",
+	"emptyCommunity": "Nobody has published a challenge yet. Create one and open the community.",
+	"loadError": "The challenges could not be loaded. Please try again later.",
+	"retry": "Retry",
+	"by": "by {{author}}",
+	"noRatings": "No ratings yet",
+	"rating": "{{avg}} out of 5 ({{count}})",
+	"plays_one": "Played {{count}} time",
+	"plays_other": "Played {{count}} times",
+	"downloads_one": "{{count}} download",
+	"downloads_other": "{{count}} downloads",
+	"comments_one": "{{count}} comment",
+	"comments_other": "{{count}} comments",
+	"scenarios_one": "{{count}} scenario",
+	"scenarios_other": "{{count}} scenarios",
+	"boardOf": "Board of {{title}}",
+	"detail": {
+		"play": "Play",
+		"download": "Download",
+		"remix": "Open a copy in the creator",
+		"remixConfirm": "You already have a challenge in the creator. Opening this copy replaces it.",
+		"remixReplace": "Replace",
+		"cancel": "Cancel",
+		"statement": "Statement",
+		"clue": "Clue",
+		"publishedOn": "Published on {{date}}",
+		"rate": "Rate this challenge",
+		"yourRating": "Your rating",
+		"loginToParticipate": "Log in to rate and comment.",
+		"login": "Log in",
+		"ownChallenge": "This is your challenge: other teachers rate it.",
+		"rateError": "The rating could not be saved.",
+		"back": "Back to the community",
+		"notFound": "This challenge does not exist or is no longer published.",
+		"scenario": "Scenario {{number}}"
+	},
+	"comments": {
+		"title": "Comments",
+		"empty": "No comments yet.",
+		"placeholder": "Write a comment for other teachers",
+		"send": "Comment",
+		"delete": "Delete comment",
+		"error": "The comment could not be published.",
+		"deleteError": "The comment could not be deleted."
+	},
+	"publish": {
+		"button": "Publish in the community",
+		"manage": "Publication",
+		"title": "Publish in the community",
+		"intro": "Other teachers will be able to find, play, download, rate and comment on it.",
+		"categories": "What does this challenge practice?",
+		"categoriesHint": "Suggested from the blocks you chose. Choose at least one.",
+		"difficulty": "Difficulty",
+		"publish": "Publish",
+		"update": "Save changes",
+		"unpublish": "Unpublish",
+		"published": "Published in the community",
+		"notPublished": "Not published in the community yet.",
+		"error": "It could not be published. Please try again.",
+		"savesFirst": "Publishing saves the current version of the challenge.",
+		"view": "View in the community",
+		"loginRequired": "To publish, log in and share the challenge."
+	},
+	"mine": {
+		"loginTitle": "Log in to see the challenges you shared.",
+		"empty": "You have not shared any challenge yet. Create one and use \"Share challenge\".",
+		"create": "Create a challenge",
+		"published": "Published",
+		"notPublished": "Not published",
+		"openLink": "Open link"
+	}
+}

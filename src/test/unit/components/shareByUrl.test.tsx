@@ -18,6 +18,9 @@ jest.mock("../../../pbApi", () => {
 
             getSharedChallenge: (id: string) => mockChallenge,
 
+            // The share dialog also shows the community publication of the challenge.
+            myCommunityChallenges: async () => ({ items: [] }),
+
             //This mocks the scenario where the updated challenge is from another user
             saveChallenge: (challenge: SerializedChallenge) => {
                 challenge.sharedId = "newShared"

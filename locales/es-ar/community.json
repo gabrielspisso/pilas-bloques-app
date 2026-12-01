@@ -1,0 +1,109 @@
+{
+	"title": "Desafíos de la comunidad",
+	"subtitle": "Desafíos que crearon y compartieron docentes. Jugalos, descargalos, calificalos y comentalos.",
+	"tabs": {
+		"explore": "Explorar",
+		"mine": "Mis desafíos"
+	},
+	"filters": {
+		"search": "Buscar por título o enunciado",
+		"category": "Categoría",
+		"difficulty": "Dificultad",
+		"scene": "Personaje",
+		"sort": "Ordenar por",
+		"all": "Todas",
+		"allScenes": "Todos",
+		"clear": "Limpiar filtros"
+	},
+	"sorts": {
+		"recent": "Más recientes",
+		"popular": "Más populares",
+		"rating": "Mejor calificados"
+	},
+	"categories": {
+		"basicMoves": "Movimientos básicos",
+		"procedures": "Procedimientos",
+		"repetitions": "Repeticiones",
+		"alternatives": "Alternativas",
+		"sensors": "Sensores",
+		"values": "Valores"
+	},
+	"difficulties": {
+		"introductory": "Introductorio",
+		"intermediate": "Intermedio",
+		"advanced": "Avanzado"
+	},
+	"results_one": "{{count}} desafío",
+	"results_other": "{{count}} desafíos",
+	"empty": "No hay desafíos que coincidan con la búsqueda.",
+	"emptyCommunity": "Todavía nadie publicó desafíos. Creá uno y estrená la comunidad.",
+	"loadError": "No se pudieron cargar los desafíos. Probá de nuevo en un rato.",
+	"retry": "Reintentar",
+	"by": "por {{author}}",
+	"noRatings": "Sin calificaciones",
+	"rating": "{{avg}} de 5 ({{count}})",
+	"plays_one": "Jugado {{count}} vez",
+	"plays_other": "Jugado {{count}} veces",
+	"downloads_one": "{{count}} descarga",
+	"downloads_other": "{{count}} descargas",
+	"comments_one": "{{count}} comentario",
+	"comments_other": "{{count}} comentarios",
+	"scenarios_one": "{{count}} escenario",
+	"scenarios_other": "{{count}} escenarios",
+	"boardOf": "Tablero de {{title}}",
+	"detail": {
+		"play": "Jugar",
+		"download": "Descargar",
+		"remix": "Abrir una copia en el creador",
+		"remixConfirm": "Ya tenés un desafío en el creador. Si abrís esta copia, se reemplaza.",
+		"remixReplace": "Reemplazar",
+		"cancel": "Cancelar",
+		"statement": "Enunciado",
+		"clue": "Pista",
+		"publishedOn": "Publicado el {{date}}",
+		"rate": "Calificá este desafío",
+		"yourRating": "Tu calificación",
+		"loginToParticipate": "Iniciá sesión para calificar y comentar.",
+		"login": "Iniciar sesión",
+		"ownChallenge": "Es tu desafío: lo califican otros docentes.",
+		"rateError": "No se pudo guardar la calificación.",
+		"back": "Volver a la comunidad",
+		"notFound": "Este desafío no existe o ya no está publicado.",
+		"scenario": "Escenario {{number}}"
+	},
+	"comments": {
+		"title": "Comentarios",
+		"empty": "Todavía no hay comentarios.",
+		"placeholder": "Escribí un comentario para otros docentes",
+		"send": "Comentar",
+		"delete": "Borrar comentario",
+		"error": "No se pudo publicar el comentario.",
+		"deleteError": "No se pudo borrar el comentario."
+	},
+	"publish": {
+		"button": "Publicar en la comunidad",
+		"manage": "Publicación",
+		"title": "Publicar en la comunidad",
+		"intro": "Otros docentes van a poder encontrarlo, jugarlo, descargarlo, calificarlo y comentarlo.",
+		"categories": "¿Qué trabaja este desafío?",
+		"categoriesHint": "Sugeridas según los bloques que elegiste. Elegí al menos una.",
+		"difficulty": "Dificultad",
+		"publish": "Publicar",
+		"update": "Guardar cambios",
+		"unpublish": "Dejar de publicar",
+		"published": "Publicado en la comunidad",
+		"notPublished": "Todavía no está publicado en la comunidad.",
+		"error": "No se pudo publicar. Probá de nuevo.",
+		"savesFirst": "Al publicar se guarda la versión actual del desafío.",
+		"view": "Ver en la comunidad",
+		"loginRequired": "Para publicar, iniciá sesión y compartí el desafío."
+	},
+	"mine": {
+		"loginTitle": "Iniciá sesión para ver los desafíos que compartiste.",
+		"empty": "Todavía no compartiste desafíos. Creá uno y usá \"Compartir desafío\".",
+		"create": "Crear un desafío",
+		"published": "Publicado",
+		"notPublished": "Sin publicar",
+		"openLink": "Abrir enlace"
+	}
+}

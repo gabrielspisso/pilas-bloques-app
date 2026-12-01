@@ -4,7 +4,8 @@
 		"intermediate": "Intermediate",
 		"advanced": "Advanced",
 		"import": "Import your challenge",
-		"creator": "Create your own challenge"
+		"creator": "Create your own challenge",
+		"community": "Community challenges"
 	},
 	"title": "Choose your level and start programming",
 	"signUp": "Sign up",

@@ -25,6 +25,48 @@ export interface Credentials{
   password: string | null
 }
 
+export type CommunityCategory = 'basicMoves' | 'procedures' | 'repetitions' | 'alternatives' | 'sensors' | 'values'
+export type CommunityDifficulty = 'introductory' | 'intermediate' | 'advanced'
+export type CommunitySort = 'recent' | 'popular' | 'rating'
+export type CommunityPublication = { categories: CommunityCategory[], difficulty: CommunityDifficulty }
+export type CommunityAuthor = { nickName: string, avatarURL: string | null }
+export type CommunityStats = { ratingAvg: number, ratingCount: number, commentCount: number, plays: number, downloads: number }
+
+export type CommunityChallengeSummary = {
+  sharedId: string
+  title: string
+  description: string
+  sceneType: string
+  map: string[][]
+  scenarios: number
+  categories: CommunityCategory[]
+  difficulty: CommunityDifficulty | null
+  publishedAt: string | null
+  published: boolean
+  author: CommunityAuthor
+  stats: CommunityStats
+}
+
+export type CommunityChallengeDetail = CommunityChallengeSummary & {
+  challenge: SerializedChallenge
+  isOwner: boolean
+  myRating: number | null
+}
+
+export type CommunityQuery = {
+  q?: string
+  category?: CommunityCategory | ''
+  difficulty?: CommunityDifficulty | ''
+  scene?: string
+  sort?: CommunitySort
+  page?: number
+  limit?: number
+}
+
+export type CommunityPage = { items: CommunityChallengeSummary[], total: number, page: number, pageSize: number }
+
+export type CommunityComment = { id: string, text: string, createdAt: string, author: CommunityAuthor, canDelete: boolean }
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -83,6 +125,42 @@ export namespace PilasBloquesApi{
     export const saveChallenge = async (challenge: SerializedChallenge) => {
       return await _send<SerializedChallenge>('PUT', `userChallenge/${challenge.sharedId}`, challenge)
     }
+
+    // ---------- Community of challenges ----------
+
+    export const communityChallenges = async (query: CommunityQuery): Promise<CommunityPage> => {
+      const params = new URLSearchParams()
+      Object.entries(query).forEach(([key, value]) => { if (value !== undefined && value !== '') params.append(key, String(value)) })
+      return await _send('GET', `community/challenges?${params.toString()}`)
+    }
+
+    export const communityChallenge = async (sharedId: string): Promise<CommunityChallengeDetail> =>
+      await _send('GET', `community/challenges/${encodeURIComponent(sharedId)}`)
+
+    export const myCommunityChallenges = async (): Promise<{ items: CommunityChallengeSummary[] }> =>
+      await _send('GET', 'community/mine')
+
+    export const publishChallenge = async (sharedId: string, publication: CommunityPublication): Promise<CommunityPublication & { publishedAt: string }> =>
+      await _send('PUT', `community/challenges/${encodeURIComponent(sharedId)}/publication`, publication)
+
+    export const unpublishChallenge = async (sharedId: string) =>
+      await _send('DELETE', `community/challenges/${encodeURIComponent(sharedId)}/publication`)
+
+    export const rateChallenge = async (sharedId: string, stars: number): Promise<{ ratingAvg: number, ratingCount: number, myRating: number }> =>
+      await _send('PUT', `community/challenges/${encodeURIComponent(sharedId)}/rating`, { stars })
+
+    export const challengeComments = async (sharedId: string): Promise<CommunityComment[]> =>
+      await _send('GET', `community/challenges/${encodeURIComponent(sharedId)}/comments`)
+
+    export const commentChallenge = async (sharedId: string, text: string): Promise<CommunityComment> =>
+      await _send('POST', `community/challenges/${encodeURIComponent(sharedId)}/comments`, { text })
+
+    export const deleteComment = async (sharedId: string, commentId: string) =>
+      await _send('DELETE', `community/challenges/${encodeURIComponent(sharedId)}/comments/${encodeURIComponent(commentId)}`)
+
+    /** Counters are best effort: a failure must never stop the teacher from playing or downloading. */
+    export const countChallengeUse = async (sharedId: string, use: 'plays' | 'downloads') =>
+      await _send('POST', `community/challenges/${encodeURIComponent(sharedId)}/${use}`, undefined, false).catch(() => undefined)
 
     export const getUserIp = async () => {
       return await _send('GET', `user-ip`)
