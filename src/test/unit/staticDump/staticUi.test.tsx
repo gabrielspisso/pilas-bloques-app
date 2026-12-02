@@ -12,6 +12,8 @@ import { CreatorContextProvider } from '../../../components/creator/Editor/Creat
 import { StaticDumpBanner } from '../../../staticDump/StaticDumpBanner'
 import { readOnlyOr } from '../../../staticDump/readOnlyRoute'
 import { clearStaticCache } from '../../../staticDump/staticSend'
+import { FavoriteButton } from '../../../components/community/FavoriteButton'
+import { SharedChallengeStatus } from '../../../components/creator/Editor/EditorSubHeader/SharedChallengeStatus'
 
 const item = (sharedId: string) => ({
     sharedId, title: `Título ${sharedId}`, description: 'Una descripción', sceneType: 'Lita', map: [['A', '-', 'L']], scenarios: 1,
@@ -90,6 +92,29 @@ describe('the read-only copy of the site', () => {
         expect(requested.every(path => path.startsWith('dump/'))).toBe(true)
     })
 
+    test('the heart cannot save favorites', async () => {
+        const toggle = jest.fn()
+        renderComponent(<FavoriteButton isFavorite={false} onToggle={toggle} />)
+        const heart = await screen.findByTestId('favorite-button')
+        expect(heart).toBeDisabled()
+        fireEvent.click(heart)
+        expect(toggle).not.toHaveBeenCalled()
+    })
+
+    test('the favorites list is empty and the cards say nobody is the author', async () => {
+        renderComponent(<CommunityPage />, '/comunidad')
+        await screen.findByText('Título b')
+        expect(screen.queryByTestId('community-tab-favorites')).toBeNull()
+        expect(requested.every(path => path.startsWith('dump/'))).toBe(true)
+    })
+
+    test('a shared challenge in the creator does not offer to save changes to a server', async () => {
+        LocalStorage.saveCreatorChallenge({ ...defaultChallenge('Lita'), sharedId: 'abc' })
+        renderComponent(<CreatorContextProvider><SharedChallengeStatus /></CreatorContextProvider>)
+        await waitFor(() => expect(document.body.textContent).not.toMatch(/abc/))
+        expect(screen.queryByRole('button')).toBeNull()
+    })
+
     test('the AI card is gone and nothing tries to connect', async () => {
         const sockets = jest.fn()
         ;(global as any).WebSocket = sockets
@@ -115,6 +140,14 @@ describe('the normal site does not change', () => {
         LocalStorage.saveCreatorChallenge(defaultChallenge('Lita'))
         renderComponent(<CreatorContextProvider><GridOptions /></CreatorContextProvider>)
         expect(await screen.findByTestId('ai-button')).toBeInTheDocument()
+    })
+
+    test('the heart still saves favorites', async () => {
+        const toggle = jest.fn()
+        renderComponent(<FavoriteButton isFavorite={false} onToggle={toggle} />)
+        const heart = await screen.findByTestId('favorite-button')
+        fireEvent.click(heart)
+        expect(toggle).toHaveBeenCalledTimes(1)
     })
 
     test('the community still has "my challenges"', async () => {

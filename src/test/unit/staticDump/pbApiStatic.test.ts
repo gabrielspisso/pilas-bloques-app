@@ -15,10 +15,12 @@ describe('PilasBloquesApi in the read-only copy', () => {
         ;(global as any).fetch = fetchSpy
         const page = await PilasBloquesApi.communityChallenges({})
         expect(page).toMatchObject({ items: [], total: 0 })
-        expect(fetchSpy).toHaveBeenCalledTimes(1)
-        expect((fetchSpy.mock.calls[0] as any[])[0]).toMatch(/\/dump\/community\.json$/)
+        const urls = () => fetchSpy.mock.calls.map(call => (call as any[])[0] as string)
+        // The list and the day the copy was made: both are files of the dump, nothing else.
+        expect(urls().sort().map(url => url.replace(/^.*\/dump\//, 'dump/'))).toEqual(['dump/community.json', 'dump/meta.json'])
+        const before = fetchSpy.mock.calls.length
         await expect(PilasBloquesApi.login({ username: 'x', password: 'y' })).rejects.toMatchObject({ status: 403 })
-        expect(fetchSpy).toHaveBeenCalledTimes(1)
+        expect(fetchSpy.mock.calls.length).toBe(before)
     })
 
     test('without the flag it keeps asking the server', async () => {

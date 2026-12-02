@@ -5,7 +5,7 @@
 
 /** Fields of a challenge the app serializes (the same list the backend returns). Anything else is dropped. */
 const CHALLENGE_FIELDS = ['fileVersion', 'title', 'statement', 'scene', 'toolbox', 'stepByStep', 'predefinedSolution', 'assesments', 'sharedId']
-const STATS_FIELDS = ['ratingAvg', 'ratingCount', 'commentCount', 'plays', 'downloads']
+const STATS_FIELDS = ['ratingAvg', 'ratingCount', 'commentCount', 'favoriteCount', 'plays', 'downloads']
 
 const pick = (source, fields) => {
     const result = {}
@@ -40,6 +40,9 @@ const summaryOf = (detail, authorLabel) => ({
     difficulty: detail.difficulty || null,
     publishedAt: detail.publishedAt || null,
     published: true,
+    // The copy has no accounts: nobody is the author and nobody has favorites.
+    isFavorite: false,
+    isMine: false,
     author: { nickName: authorLabel, avatarURL: null },
     stats: Object.fromEntries(STATS_FIELDS.map(field => [field, detail.stats?.[field] || 0]))
 })

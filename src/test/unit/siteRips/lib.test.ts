@@ -51,10 +51,13 @@ describe('dump items and details', () => {
     test('only the allowed fields are kept', () => {
         const item = lib.toDumpItem(backendDetail(), label)
         expect(Object.keys(item).sort()).toEqual([
-            'author', 'categories', 'description', 'difficulty', 'map', 'published', 'publishedAt',
+            'author', 'categories', 'description', 'difficulty', 'isFavorite', 'isMine', 'map', 'published', 'publishedAt',
             'scenarios', 'sceneType', 'searchText', 'sharedId', 'stats', 'title'
         ])
-        expect(Object.keys(item.stats).sort()).toEqual(['commentCount', 'downloads', 'plays', 'ratingAvg', 'ratingCount'])
+        // Nobody is the author or has favorites in a copy that has no accounts.
+        expect(item).toMatchObject({ isFavorite: false, isMine: false })
+        expect(Object.keys(item.stats).sort()).toEqual(['commentCount', 'downloads', 'favoriteCount', 'plays', 'ratingAvg', 'ratingCount'])
+        expect(item.stats.favoriteCount).toBe(9)
         expect(item.author).toEqual({ nickName: 'Autor 1', avatarURL: null })
     })
 
@@ -74,13 +77,14 @@ describe('dump items and details', () => {
         expect(detail.searchText).toBeUndefined()
         expect(detail.isOwner).toBeUndefined()
         expect(detail.myRating).toBeUndefined()
+        expect(detail.isMine).toBe(false)
         expect(detail.challenge.user).toBeUndefined()
         expect(detail.challenge._id).toBeUndefined()
     })
 
     test('no trace of the real author in the result', () => {
         const output = JSON.stringify([lib.toDumpItem(backendDetail(), label), lib.toDumpDetail(backendDetail(), label)])
-        for (const secret of ['maria', 'gonzalez', 'avatar-7', 'example.com', 'secret-user-id', 'secret-mongo-id', 'isFavorite', 'favoriteCount'])
+        for (const secret of ['maria', 'gonzalez', 'avatar-7', 'example.com', 'secret-user-id', 'secret-mongo-id', 'isOwner', 'myRating'])
             expect(output).not.toContain(secret)
     })
 })

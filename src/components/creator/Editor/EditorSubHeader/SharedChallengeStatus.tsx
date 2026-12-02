@@ -4,6 +4,7 @@ import { useContext, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { LocalStorage } from "../../../../localStorage"
 import { PilasBloquesApi } from "../../../../pbApi"
+import { isStaticDump } from "../../../../staticDump/staticDump"
 import { useThemeContext } from "../../../../theme/ThemeContext"
 import { usePublishChecklist } from "../ActionButtons/ShareChallenge/PublishChecklist"
 import { CreatorContext } from "../CreatorContext"
@@ -25,7 +26,8 @@ export const SharedChallengeStatus = () => {
     const [justSaved, setJustSaved] = useState(false)
     const loggedIn = !!LocalStorage.getUser()
 
-    if (!sharedId) return null
+    // Saving changes to a shared challenge needs a server: not in the read-only copy.
+    if (!sharedId || isStaticDump()) return null
 
     const editedSinceSaving = lastSavedAt !== null && (savedAt === null || savedAt < lastSavedAt)
     const saved = matchedServer && !editedSinceSaving
