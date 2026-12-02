@@ -4,8 +4,16 @@ import viteTsconfigPaths from 'vite-tsconfig-paths'
 import { execSync } from 'child_process';
 import EnvironmentPlugin from "vite-plugin-environment"
 
-const commitHash = execSync('git rev-parse HEAD').toString().trimEnd();
-const shortCommitHash = execSync('git rev-parse --short HEAD').toString().trimEnd();
+// PB_COMMIT_HASH lets the app be built where there is no usable git repository (e.g. a container with a worktree).
+const gitOutput = (args: string) => {
+  try {
+    return execSync(`git rev-parse ${args}`).toString().trimEnd();
+  } catch {
+    return 'unknown';
+  }
+}
+const commitHash = process.env.PB_COMMIT_HASH || gitOutput('HEAD');
+const shortCommitHash = process.env.PB_COMMIT_HASH ? process.env.PB_COMMIT_HASH.slice(0, 7) : gitOutput('--short HEAD');
 //const commitDate = execSync('git log -1 --format=%cI').toString().trimEnd();
 //const branchName = execSync('git rev-parse --abbrev-ref HEAD').toString().trimEnd();
 //const lastCommitMessage = execSync('git show -s --format=%s').toString().trimEnd();
