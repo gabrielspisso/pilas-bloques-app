@@ -27,10 +27,12 @@ export interface Credentials{
 
 export type CommunityCategory = 'basicMoves' | 'procedures' | 'repetitions' | 'alternatives' | 'sensors' | 'values'
 export type CommunityDifficulty = 'introductory' | 'intermediate' | 'advanced'
-export type CommunitySort = 'recent' | 'popular' | 'rating'
+export type CommunitySort = 'relevance' | 'recent' | 'oldest' | 'rating' | 'popular'
+/** Tabs of the explore page: published in the last year, in the last month, or ever. */
+export type CommunityPeriod = 'year' | 'month' | 'all'
 export type CommunityPublication = { categories: CommunityCategory[], difficulty: CommunityDifficulty }
 export type CommunityAuthor = { nickName: string, avatarURL: string | null }
-export type CommunityStats = { ratingAvg: number, ratingCount: number, commentCount: number, plays: number, downloads: number }
+export type CommunityStats = { ratingAvg: number, ratingCount: number, commentCount: number, favoriteCount: number, plays: number, downloads: number }
 
 export type CommunityChallengeSummary = {
   sharedId: string
@@ -43,6 +45,9 @@ export type CommunityChallengeSummary = {
   difficulty: CommunityDifficulty | null
   publishedAt: string | null
   published: boolean
+  isFavorite: boolean
+  /** The viewer is the author. */
+  isMine: boolean
   author: CommunityAuthor
   stats: CommunityStats
 }
@@ -59,6 +64,7 @@ export type CommunityQuery = {
   difficulty?: CommunityDifficulty | ''
   scene?: string
   sort?: CommunitySort
+  period?: CommunityPeriod
   page?: number
   limit?: number
 }
@@ -136,6 +142,15 @@ export namespace PilasBloquesApi{
 
     export const communityChallenge = async (sharedId: string): Promise<CommunityChallengeDetail> =>
       await _send('GET', `community/challenges/${encodeURIComponent(sharedId)}`)
+
+    export const favoriteChallenges = async (page = 0, limit = 12): Promise<CommunityPage> =>
+      await _send('GET', `community/favorites?page=${page}&limit=${limit}`)
+
+    export const favoriteChallenge = async (sharedId: string): Promise<{ isFavorite: boolean, favoriteCount: number }> =>
+      await _send('PUT', `community/challenges/${encodeURIComponent(sharedId)}/favorite`)
+
+    export const unfavoriteChallenge = async (sharedId: string): Promise<{ isFavorite: boolean, favoriteCount: number }> =>
+      await _send('DELETE', `community/challenges/${encodeURIComponent(sharedId)}/favorite`)
 
     export const myCommunityChallenges = async (): Promise<{ items: CommunityChallengeSummary[] }> =>
       await _send('GET', 'community/mine')

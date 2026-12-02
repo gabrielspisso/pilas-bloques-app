@@ -320,6 +320,16 @@
 			"includeSolution": "Include the initial solution (if the challenge has one)",
 			"embedded": "The image keeps the whole challenge inside: it can be opened with \"Import your challenge\".",
 			"metadataWarning": "If the image is recompressed (for example, when sent through a messaging app) or someone takes a screenshot of it, the challenge stored inside is lost and only the picture remains."
+		},
+		"shared": {
+			"editing": "Editing your shared challenge",
+			"tooltip": "You are editing the real challenge. The autosave only keeps a copy in this browser: changes reach the challenge when you press \"Save changes\".",
+			"clean": "Everything saved in your challenge",
+			"dirty": "Unsaved changes in your challenge",
+			"save": "Save changes",
+			"saved": "Changes saved in your challenge",
+			"error": "It could not be saved. Try again.",
+			"loginNeeded": "Log in to save."
 		}
 	},
 	"title": {

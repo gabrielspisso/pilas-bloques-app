@@ -17,6 +17,7 @@ import { useContext, useEffect, useState } from "react";
 import { ShareButton } from "./ActionButtons/ShareChallenge/ShareButton";
 import { UndoRedoButtons } from "./EditorSubHeader/UndoRedoButtons";
 import { AutosaveStatus } from "./EditorSubHeader/AutosaveStatus";
+import { SharedChallengeStatus } from "./EditorSubHeader/SharedChallengeStatus";
 import { CreatorThemeProvider, creatorPageBackground } from "../../../theme/creatorTheme";
 import { CreatorMode, CreatorModeSwitch, SIDE_BY_SIDE_MIN_WIDTH, useCreatorMode } from "./CreatorMode";
 import { CreatorLivePreview } from "./CreatorLivePreview";
@@ -125,6 +126,7 @@ export const EditorSubHeader = (props: EditorSubHeaderProps) =>
     <DiscardChallengeButton />
     {props.showHistory && <UndoRedoButtons />}
     {props.showHistory && <AutosaveStatus />}
+    {props.showHistory && <SharedChallengeStatus />}
     {props.modeSwitch}
     <AiSharingIndicator />
     {props.viewButton}

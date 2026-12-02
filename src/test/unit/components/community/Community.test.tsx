@@ -51,8 +51,8 @@ const challenge: SerializedChallenge = {
 const summary = (overrides: Partial<CommunityChallengeSummary> = {}): CommunityChallengeSummary => ({
     sharedId: '42', title: 'Ensalada de tomates', description: 'Ayudá a Lita', sceneType: 'Lita',
     map: [['A', 'L&T'], ['-', 'E']], scenarios: 1, categories: ['basicMoves', 'repetitions'], difficulty: 'introductory',
-    publishedAt: '2026-11-30T12:00:00.000Z', published: true, author: { nickName: 'Profe Ana', avatarURL: null },
-    stats: { ratingAvg: 4.5, ratingCount: 2, commentCount: 1, plays: 7, downloads: 3 },
+    publishedAt: '2026-11-30T12:00:00.000Z', published: true, isFavorite: false, isMine: false, author: { nickName: 'Profe Ana', avatarURL: null },
+    stats: { ratingAvg: 4.5, ratingCount: 2, commentCount: 1, favoriteCount: 0, plays: 7, downloads: 3 },
     ...overrides
 })
 
@@ -114,7 +114,7 @@ describe('Community page', () => {
         expect(within(card).getByText('Repeticiones')).toBeInTheDocument()
         expect(within(card).getByText('4.5 de 5 (2)')).toBeInTheDocument()
         expect(within(card).getByRole('link')).toHaveAttribute('href', '/comunidad/42')
-        expect(api.communityChallenges).toHaveBeenCalledWith(expect.objectContaining({ sort: 'recent', page: 0 }))
+        expect(api.communityChallenges).toHaveBeenCalledWith(expect.objectContaining({ sort: 'relevance', period: 'all', page: 0 }))
     })
 
     test('the filters and the search go to the server and to the address', async () => {

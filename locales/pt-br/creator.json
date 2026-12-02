@@ -320,6 +320,16 @@
 			"includeSolution": "Incluir a solução inicial (se o desafio tiver uma)",
 			"embedded": "A imagem guarda o desafio completo: pode ser aberta com \"Importe seu desafio\".",
 			"metadataWarning": "Se a imagem for recomprimida (por exemplo, ao enviá-la por um aplicativo de mensagens) ou se tirarem uma captura de tela, o desafio guardado dentro dela se perde e fica só o desenho."
+		},
+		"shared": {
+			"editing": "Editando seu desafio compartilhado",
+			"tooltip": "Você está editando o desafio real. O salvamento automático só guarda uma cópia neste navegador: as mudanças chegam ao desafio quando você toca em \"Salvar alterações\".",
+			"clean": "Tudo salvo no seu desafio",
+			"dirty": "Alterações não salvas no seu desafio",
+			"save": "Salvar alterações",
+			"saved": "Alterações salvas no seu desafio",
+			"error": "Não foi possível salvar. Tente de novo.",
+			"loginNeeded": "Entre para salvar."
 		}
 	},
 	"title": {

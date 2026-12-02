@@ -19,6 +19,7 @@ export namespace LocalStorage {
     const PB_CREATOR_MODE = 'PB_CREATOR_MODE'
     const PB_CREATOR_VERSIONS = 'PB_CREATOR_VERSIONS'
     const PB_AI_MCP_FOLDER = 'PB_AI_MCP_FOLDER'
+    const PB_CREATOR_SYNCED = 'PB_CREATOR_SYNCED'
     const PB_CREATOR_TUTORIAL_DONE = 'PB_CREATOR_TUTORIAL_DONE'
 
     const remove = (key: string) => { localStorage.removeItem(key) }
@@ -42,6 +43,9 @@ export namespace LocalStorage {
         return Array.isArray(versions) ? versions : []
     }
     export const saveCreatorVersions = (versions: CreatorVersion[]) => _save(PB_CREATOR_VERSIONS, versions)
+    /** The sharedId whose draft is known to match the saved challenge; any edit forgets it. */
+    export const getCreatorSynced = (): string | null => _get(PB_CREATOR_SYNCED)
+    export const saveCreatorSynced = (sharedId: string | null) => _save(PB_CREATOR_SYNCED, sharedId)
     export const getAiMcpFolder = (): string | null => _get(PB_AI_MCP_FOLDER)
     export const saveAiMcpFolder = (folder: string) => _save(PB_AI_MCP_FOLDER, folder)
     export const getCreatorTutorialDone = (): boolean => _get(PB_CREATOR_TUTORIAL_DONE) === true

@@ -3,7 +3,9 @@
 	"subtitle": "Challenges created and shared by teachers. Play, download, rate and comment on them.",
 	"tabs": {
 		"explore": "Explore",
-		"mine": "My challenges"
+		"mine": "My challenges",
+		"label": "Community sections",
+		"favorites": "Favorites"
 	},
 	"filters": {
 		"search": "Search by title or statement",
@@ -16,9 +18,11 @@
 		"clear": "Clear filters"
 	},
 	"sorts": {
-		"recent": "Most recent",
+		"recent": "Newest",
 		"popular": "Most popular",
-		"rating": "Best rated"
+		"rating": "Best rated",
+		"relevance": "Most relevant",
+		"oldest": "Oldest"
 	},
 	"categories": {
 		"basicMoves": "Basic moves",
@@ -104,6 +108,32 @@
 		"create": "Create a challenge",
 		"published": "Published",
 		"notPublished": "Not published",
-		"openLink": "Open link"
+		"openLink": "Open link",
+		"yours": "Your challenge"
+	},
+	"periods": {
+		"label": "Period",
+		"year": "Yearly",
+		"month": "Monthly",
+		"all": "All time"
+	},
+	"periodEmpty": "There are no published challenges in this period yet.",
+	"periodEmptyAction": "See all time",
+	"favorites": {
+		"add": "Save to favorites",
+		"remove": "Remove from favorites",
+		"count_one": "{{count}} favorite",
+		"count_other": "{{count}} favorites",
+		"error": "Your favorites could not be updated. Try again.",
+		"empty": "You haven't saved any favorites yet. Tap the heart of a challenge to save it.",
+		"loginTitle": "Log in to see your favorites."
+	},
+	"edit": {
+		"tooltip": "Edit my challenge",
+		"button": "Edit",
+		"confirm": "You already have a challenge in the creator. If you open this one to edit it, it is replaced.",
+		"cancel": "Cancel",
+		"replace": "Replace",
+		"error": "The challenge could not be opened for editing."
 	}
 }
