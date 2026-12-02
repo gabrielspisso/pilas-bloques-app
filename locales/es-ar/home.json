@@ -13,5 +13,13 @@
 	},
 	"header": "Una herramienta para aprender a programar",
 	"importPngNoData": "Esta imagen no trae un desafío guardado. Puede que no se haya exportado desde Pilas Bloques o que se haya recomprimido o capturado.",
-	"importNewerVersion": "Este desafío se hizo con una versión más nueva de Pilas Bloques. Actualizá la aplicación para abrirlo."
+	"importNewerVersion": "Este desafío se hizo con una versión más nueva de Pilas Bloques. Actualizá la aplicación para abrirlo.",
+	"staticDump": {
+		"readOnly": "En la copia de solo lectura no se puede hacer esto.",
+		"banner": "Copia de solo lectura del {{date}} · versión {{commit}}",
+		"commentsOmitted": "Los comentarios no se incluyen en la copia de solo lectura.",
+		"noticeTitle": "Esta pantalla no está disponible",
+		"noticeText": "Necesita un servidor, y esta es una copia de solo lectura de Pilas Bloques.",
+		"goHome": "Volver al inicio"
+	}
 }

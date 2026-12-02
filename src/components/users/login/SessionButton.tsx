@@ -6,13 +6,26 @@ import { LoginModal } from "./LoginModal";
 import { LocalStorage } from "../../../localStorage";
 import { useThemeContext } from "../../../theme/ThemeContext";
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { Tooltip } from "@mui/material";
+import { isStaticDump } from "../../../staticDump/staticDump";
 
 const AVATAR_COUNT = 16
 const AVATAR_PATH = "imagenes/avatars/"
 
 export const avatars = Array.from(Array(AVATAR_COUNT).keys()).map((n) => `${AVATAR_PATH}avatar-${n + 1}.png`)
 
-export const SessionButton = () => {
+/** In the read-only copy there are no accounts: the button stays, disabled, and says why. */
+const ReadOnlySessionButton = () => {
+    const { t } = useTranslation('login')
+    const { t: tHome } = useTranslation('home')
+    return <Tooltip title={tHome('staticDump.readOnly')}>
+        <span><Button disabled className={styles['login-btn']}>{t('login')}</Button></span>
+    </Tooltip>
+}
+
+export const SessionButton = () => isStaticDump() ? <ReadOnlySessionButton /> : <SessionAccount />
+
+const SessionAccount = () => {
 
     const { t } = useTranslation('login');
 

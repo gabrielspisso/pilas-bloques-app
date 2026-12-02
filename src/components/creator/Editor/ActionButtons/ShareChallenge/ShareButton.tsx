@@ -1,11 +1,12 @@
 import { CreatorActionButton } from "../CreatorActionButton";
 import { useContext, useState } from "react";
-import { Dialog, DialogContent, DialogTitle, InputAdornment, Stack, TextField } from "@mui/material";
+import { Dialog, DialogContent, DialogTitle, InputAdornment, Stack, TextField, Typography } from "@mui/material";
 import { CreatorContext } from "../../CreatorContext";
 import { ShareButtons, CopyToClipboardButton } from "./ShareModalButtons";
 import { useTranslation } from "react-i18next";
 import ShareIcon from '@mui/icons-material/Share';
 import { CommunityPublishSection } from "../../../../community/CommunityPublishSection";
+import { isStaticDump } from "../../../../../staticDump/staticDump";
 
 export const ShareButton = () => {
 
@@ -34,6 +35,7 @@ const ShareDialog = ({ open, setDialogOpen }: { open: boolean, setDialogOpen: (o
 
 export const ShareModal = () => {
     const { sharedId } = useContext(CreatorContext)
+    const { t: tHome } = useTranslation('home')
     
     const sharedLink = process.env.VITE_PB_APP_URL  + `/#/desafio/guardado/${sharedId}`
 
@@ -56,7 +58,9 @@ export const ShareModal = () => {
             : <></>
         }
         <ShareButtons />
-        <CommunityPublishSection sharedId={sharedId} />
+        {isStaticDump()
+            ? <Typography variant="caption" sx={{ mt: 2 }} data-testid="static-publish-note">{tHome('staticDump.readOnly')}</Typography>
+            : <CommunityPublishSection sharedId={sharedId} />}
     </Stack>
 }
 

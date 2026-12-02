@@ -12,5 +12,13 @@
 	"importError": "The file is invalid",
 	"header": "A tool to learn computer programming",
 	"importPngNoData": "This image has no challenge stored in it. It may not have been exported from Pilas Bloques, or it was recompressed or screenshotted.",
-	"importNewerVersion": "This challenge was made with a newer version of Pilas Bloques. Update the app to open it."
+	"importNewerVersion": "This challenge was made with a newer version of Pilas Bloques. Update the app to open it.",
+	"staticDump": {
+		"readOnly": "This cannot be done in the read-only copy.",
+		"banner": "Read-only copy from {{date}} · version {{commit}}",
+		"commentsOmitted": "Comments are not included in the read-only copy.",
+		"noticeTitle": "This screen is not available",
+		"noticeText": "It needs a server, and this is a read-only copy of Pilas Bloques.",
+		"goHome": "Back to the start"
+	}
 }

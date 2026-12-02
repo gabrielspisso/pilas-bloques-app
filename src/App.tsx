@@ -25,6 +25,9 @@ import { PBSession } from './pbSession';
 import { PBD_PATH, PBDView } from './components/pbd/PBDView'; // FIX TEMPORAL PBD
 import { CommunityPage } from './components/community/CommunityPage';
 import { CommunityChallengePage } from './components/community/CommunityChallengePage';
+import { StaticDumpBanner } from './staticDump/StaticDumpBanner';
+import { readOnlyOr } from './staticDump/readOnlyRoute';
+import { isStaticDump } from './staticDump/staticDump';
 
 const AnalyticsComponent = () => {
   const location = useLocation();
@@ -35,7 +38,10 @@ const AnalyticsComponent = () => {
     }
   }, [location])
 
-  return <Outlet />
+  return <>
+    <StaticDumpBanner />
+    <Outlet />
+  </>
 }
 
 const router = createHashRouter([{
@@ -67,9 +73,10 @@ const router = createHashRouter([{
   },
   {
     path: "/desafioEmber/:id",
-    element: <ChallengeById/>,
+    element: readOnlyOr(<ChallengeById/>),
     errorElement: <PBError />,
-    loader: async() => {
+    // The old Ember player needs the server: the read-only copy shows a notice instead.
+    loader: isStaticDump() ? undefined : async() => {
       await PBSession.saveUserIP()
       return null
     }
@@ -94,8 +101,8 @@ const router = createHashRouter([{
   },
   {
     path: "/establecer-contrasenia",
-    element: <ChangePasswordLoader/>,
-    loader: async ({ request }) => {
+    element: readOnlyOr(<ChangePasswordLoader/>),
+    loader: isStaticDump() ? undefined : async ({ request }) => {
       const url = new URL(request.url);
       const token = url.searchParams.get("token");
       return await PilasBloquesApi.isValidToken(token!);
@@ -103,11 +110,11 @@ const router = createHashRouter([{
   },
   {
     path: "/recuperar-contrasenia",
-    element: <PasswordRecovery/>
+    element: readOnlyOr(<PasswordRecovery/>)
   },
   {
     path: "/registrar",
-    element: <Register/>
+    element: readOnlyOr(<Register/>)
   },
   {
     path: "/comunidad",
@@ -133,7 +140,7 @@ const router = createHashRouter([{
   },
   {
     path: "/creador/verEmber",
-    element: <EmberCreatorViewMode/>
+    element: readOnlyOr(<EmberCreatorViewMode/>)
   },
   {
     path: "*",

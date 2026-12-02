@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link, useNavigate, useParams } from "react-router-dom"
+import { isStaticDump } from "../../staticDump/staticDump"
 import { ApiError, CommunityChallengeDetail, CommunityComment, PilasBloquesApi } from "../../pbApi"
 import { LocalStorage } from "../../localStorage"
 import { Header, HeaderText } from "../header/Header"
@@ -21,6 +22,7 @@ const formatDate = (iso: string | null, language: string) =>
 
 const Comments = ({ sharedId, canWrite, onCountChange }: { sharedId: string, canWrite: boolean, onCountChange: (count: number) => void }) => {
     const { t, i18n } = useTranslation('community')
+    const { t: tHome } = useTranslation('home')
     const [comments, setComments] = useState<CommunityComment[] | null>(null)
     const [text, setText] = useState('')
     const [sending, setSending] = useState(false)
@@ -55,6 +57,11 @@ const Comments = ({ sharedId, canWrite, onCountChange }: { sharedId: string, can
         }
     }
 
+    if (isStaticDump()) return <Stack gap={2} component="section" aria-labelledby="comments-title">
+        <Typography variant="h6" component="h2" id="comments-title">{t('comments.title')}</Typography>
+        <Typography sx={{ opacity: 0.75 }}>{tHome('staticDump.commentsOmitted')}</Typography>
+    </Stack>
+
     return <Stack gap={2} component="section" aria-labelledby="comments-title">
         <Typography variant="h6" component="h2" id="comments-title">{t('comments.title')}</Typography>
         {canWrite && <Stack gap={1}>
@@ -85,6 +92,7 @@ const Comments = ({ sharedId, canWrite, onCountChange }: { sharedId: string, can
 export const CommunityChallengePage = () => {
     const { id = '' } = useParams()
     const { t, i18n } = useTranslation('community')
+    const { t: tHome } = useTranslation('home')
     const navigate = useNavigate()
     const [detail, setDetail] = useState<CommunityChallengeDetail | null>(null)
     const [notFound, setNotFound] = useState(false)
@@ -186,7 +194,7 @@ export const CommunityChallengePage = () => {
                         <Paper variant="outlined" sx={{ p: 2 }} component="section" aria-labelledby="rating-title">
                             <Typography variant="subtitle2" component="h2" id="rating-title">{t('detail.rate')}</Typography>
                             <RatingSummary avg={stats.ratingAvg} count={stats.ratingCount} />
-                            {!logged ? <Stack direction="row" alignItems="center" gap={1} sx={{ mt: 1 }} flexWrap="wrap">
+                            {isStaticDump() ? <Typography variant="body2" sx={{ mt: 1 }}>{tHome('staticDump.readOnly')}</Typography> : !logged ? <Stack direction="row" alignItems="center" gap={1} sx={{ mt: 1 }} flexWrap="wrap">
                                 <Typography variant="body2">{t('detail.loginToParticipate')}</Typography>
                                 <Button size="small" onClick={() => setLoginOpen(true)}>{t('detail.login')}</Button>
                             </Stack> : detail.isOwner ? <Typography variant="body2" sx={{ mt: 1 }}>{t('detail.ownChallenge')}</Typography>
