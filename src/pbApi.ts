@@ -3,6 +3,9 @@ import { SerializedChallenge } from "./components/serializedChallenge";
 import { LocalStorage } from "./localStorage"
 import { PBSession } from "./pbSession";
 import { Challenge } from "./staticData/challenges";
+import { ApiError as BaseApiError } from "./apiError";
+import { isStaticDump } from "./staticDump/staticDump";
+import { staticSend } from "./staticDump/staticSend";
 export interface User{
     id: string,
     token: string,
@@ -73,13 +76,10 @@ export type CommunityPage = { items: CommunityChallengeSummary[], total: number,
 
 export type CommunityComment = { id: string, text: string, createdAt: string, author: CommunityAuthor, canDelete: boolean }
 
-export class ApiError extends Error {
-  status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
+// Defined in its own module (the read-only copy of the site throws it too) and exported from here as always.
+// A plain assignment, not a re-export, because tests spread this module while it is still loading.
+export const ApiError = BaseApiError
+export type ApiError = BaseApiError
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
@@ -244,6 +244,9 @@ export namespace PilasBloquesApi{
     }
 
     async function _send<T>(method: HttpMethod, resource: string, body?: T, critical: boolean = true) {
+      // The read-only copy of the site answers from the dump files and never talks to a server.
+      if (isStaticDump()) return staticSend(method, resource, body)
+
       
         if (resource.includes('solution') && isCreatorURL()) return Promise.resolve()
         
