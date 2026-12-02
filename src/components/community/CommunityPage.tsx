@@ -7,6 +7,7 @@ import { CommunityCategory, CommunityChallengeSummary, CommunityDifficulty, Comm
 import { Header, HeaderText } from "../header/Header"
 import { LoginModal } from "../users/login/LoginModal"
 import { ChallengeCard } from "./ChallengeCard"
+import { isStaticDump } from "../../staticDump/staticDump"
 import { CATEGORIES, DEFAULT_PERIOD, DEFAULT_SORT, DIFFICULTIES, PERIODS, SCENES, SORTS, communityChallengePath, isLoggedIn, sharedChallengePath, suggestedCategories } from "./community"
 import { useEditOwnChallenge } from "./EditOwnChallenge"
 import { CurrentPublication, PublishDialog } from "./PublishDialog"
@@ -244,7 +245,9 @@ export const CommunityPage = () => {
     const [loginOpen, setLoginOpen] = useState(false)
     // Re-render after logging in from this page (the session lives in LocalStorage).
     const [session, setSession] = useState(0)
-    const tab = params.get('tab') === 'mine' ? 'mine' : params.get('tab') === 'favorites' ? 'favorites' : 'explore'
+    // The read-only copy has no accounts: no "my challenges" and no favorites, only exploring.
+    const requestedTab = params.get('tab')
+    const tab = isStaticDump() ? 'explore' : requestedTab === 'mine' ? 'mine' : requestedTab === 'favorites' ? 'favorites' : 'explore'
 
     return <>
         <Header CenterComponent={<HeaderText text={t('title')} />} />
@@ -254,11 +257,11 @@ export const CommunityPage = () => {
                     <Typography variant="h4" component="h1" sx={{ fontSize: { xs: '1.75rem', sm: '2.125rem' } }}>{t('title')}</Typography>
                     <Typography sx={{ opacity: 0.75 }}>{t('subtitle')}</Typography>
                 </div>
-                <Tabs value={tab} aria-label={t('tabs.label')!} onChange={(_, value) => setParams(value === 'explore' ? {} : { tab: value })}>
+                {!isStaticDump() && <Tabs value={tab} aria-label={t('tabs.label')!} onChange={(_, value) => setParams(value === 'explore' ? {} : { tab: value })}>
                     <Tab value="explore" sx={{ color: 'text.primary' }} label={t('tabs.explore')} data-testid="community-tab-explore" />
                     <Tab value="favorites" sx={{ color: 'text.primary' }} label={t('tabs.favorites')} data-testid="community-tab-favorites" />
                     <Tab value="mine" sx={{ color: 'text.primary' }} label={t('tabs.mine')} data-testid="community-tab-mine" />
-                </Tabs>
+                </Tabs>}
                 {tab === 'explore' ? <Explore onLogin={() => setLoginOpen(true)} session={session} />
                     : tab === 'favorites' ? <Favorites onLogin={() => setLoginOpen(true)} session={session} />
                         : <Mine onLogin={() => setLoginOpen(true)} />}

@@ -24,6 +24,7 @@ import { CreatorLivePreview } from "./CreatorLivePreview";
 import { CreatorTutorial } from "./CreatorTutorial";
 import { AiSessionProvider } from "../ai/AiSessionProvider";
 import { AiSharingIndicator } from "../ai/AiFunctions";
+import { isStaticDump } from "../../../staticDump/staticDump";
 
 export const CreatorEditor = () => {
   const { darkModeEnabled } = useThemeContext()
@@ -35,7 +36,7 @@ export const CreatorEditor = () => {
   const challengeExists = LocalStorage.getCreatorChallenge()
 
   // Development only, and hidden unless asked for (?ember=1 or localStorage PB_SHOW_EMBER=1).
-  const shouldShow = shouldShowEmberPreview(currentEmberSignals())
+  const shouldShow = !isStaticDump() && shouldShowEmberPreview(currentEmberSignals())
 
   const [mode, setMode] = useCreatorMode()
 
@@ -128,7 +129,7 @@ export const EditorSubHeader = (props: EditorSubHeaderProps) =>
     {props.showHistory && <AutosaveStatus />}
     {props.showHistory && <SharedChallengeStatus />}
     {props.modeSwitch}
-    <AiSharingIndicator />
+    {!isStaticDump() && <AiSharingIndicator />}
     {props.viewButton}
     {props.reactViewButton}
     <ShareButton />

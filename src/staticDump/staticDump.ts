@@ -11,3 +11,7 @@ export const READ_ONLY_MESSAGE_KEY = 'staticDump.readOnly'
 export const dumpUrl = (path: string): string => new URL(`dump/${path}`, document.baseURI).toString()
 
 export type DumpMeta = { schema: 1, generatedAt: string, appCommit: string, challenges: number }
+
+/** When and from which version the copy was made, or null if the file cannot be read. */
+export const loadDumpMeta = (): Promise<DumpMeta | null> =>
+    fetch(dumpUrl('meta.json')).then(response => response.ok ? response.json() : null).catch(() => null)

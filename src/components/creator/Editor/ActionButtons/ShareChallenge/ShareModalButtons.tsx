@@ -15,6 +15,7 @@ import { DownloadButton } from '../DownloadButton';
 import { ExportImageButton } from '../ExportImageButton';
 import ReactGA from "react-ga4";
 import { PublishChecklist, usePublishChecklist } from './PublishChecklist';
+import { isStaticDump } from '../../../../../staticDump/staticDump';
 
 export const CopyToClipboardButton = ({ textToCopy }: { textToCopy: string }) => {
 
@@ -69,6 +70,8 @@ export const ChallengeUpsertButton = ({ Icon, challengeUpsert, nametag, disabled
     const userLoggedIn = !!LocalStorage.getUser()
     const [serverError, setServerError] = useState<boolean>(false)
     const { t } = useTranslation('creator');
+    const { t: tHome } = useTranslation('home');
+    const readOnly = isStaticDump()
     const [savedSnackbar, setSavedSnackbarOpen] = useState(false)
 
     const handleClick = async () => {
@@ -94,9 +97,9 @@ export const ChallengeUpsertButton = ({ Icon, challengeUpsert, nametag, disabled
             autoHideDuration={2000}
             message={t('editor.buttons.savedCorrectly')}
         />
-        <Tooltip title={[!userLoggedIn ? t('editor.loginWarning') : '', disabledReason].filter(Boolean).join(' ')} followCursor>
+        <Tooltip title={readOnly ? tHome('staticDump.readOnly') : [!userLoggedIn ? t('editor.loginWarning') : '', disabledReason].filter(Boolean).join(' ')} followCursor>
             <div>
-                <CreatorActionButton data-testid="upsertButton" onClick={handleClick} disabled={!userLoggedIn || !!disabledReason} startIcon={Icon} variant='contained' nametag={nametag} />
+                <CreatorActionButton data-testid="upsertButton" onClick={handleClick} disabled={readOnly || !userLoggedIn || !!disabledReason} startIcon={Icon} variant='contained' nametag={nametag} />
             </div>
         </Tooltip>
         <DialogSnackbar open={serverError} onClose={() => setServerError(false)} message={t('editor.serverError')} />
