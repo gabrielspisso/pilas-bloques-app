@@ -311,6 +311,8 @@ describe('Own challenges', () => {
         expect(api.getSharedChallenge).toHaveBeenCalledWith('42')
         expect(draft()).toEqual(challenge)
         expect(draft()).toHaveProperty('sharedId', '42')
+        // The creator can tell that nothing was edited yet: it matches the saved challenge.
+        expect(LocalStorage.getCreatorSynced()).toBe('42')
     })
 
     test('with another draft in the creator it asks before replacing it', async () => {

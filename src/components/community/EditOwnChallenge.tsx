@@ -19,6 +19,8 @@ export const useEditOwnChallenge = () => {
 
     const open = (challenge: SerializedChallenge) => {
         LocalStorage.saveCreatorChallenge(challenge)
+        // What the creator opens is exactly what the server has, until the first edit.
+        LocalStorage.saveCreatorSynced(challenge.sharedId ?? null)
         navigate('/creador/editar')
     }
 

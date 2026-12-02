@@ -228,6 +228,8 @@ export const CreatorContextProvider: React.FC<CreatorProviderProps> = ({ childre
             // After this edit the kept version is no longer the latest one, so it can't be replaced.
             keptAt.current = undefined
             setLastSavedAt(now)
+            // The draft no longer matches the shared challenge it came from.
+            LocalStorage.saveCreatorSynced(null)
         }
         lastSavedJson.current = json
     }, [maps, challenge, sharedId, title, statement, clue, toolbox, assesments, initialSolution])
