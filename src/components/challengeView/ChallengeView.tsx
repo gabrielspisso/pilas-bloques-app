@@ -34,10 +34,12 @@ export const serializedSceneToDescriptor = (scene: Scene) => {
 type ChallengeViewProps = {
   path?: string,
   height?: string,
+  /** Takes the height left by the header that sits above it (instead of a whole window). */
+  fill?: boolean,
   serializedChallenge?: SerializedChallenge | null,
 }
 
-export const ChallengeView = ({ path, height, serializedChallenge }: ChallengeViewProps) => {
+export const ChallengeView = ({ path, height, fill, serializedChallenge }: ChallengeViewProps) => {
   var { id } = useParams()
   const { theme } = useThemeContext()
 
@@ -77,7 +79,9 @@ export const ChallengeView = ({ path, height, serializedChallenge }: ChallengeVi
     challengeIdentifier
   }
 
-  return <Stack height={height ? height : '100%'} sx={{ backgroundColor: theme.palette.background.paper }}>
+  const size = fill ? { flex: '1 1 0', minHeight: 0 } : { height: height ? height : '100%' }
+
+  return <Stack sx={{ ...size, backgroundColor: theme.palette.background.paper }}>
     {!impChallenge && <Header CenterComponent={ChallengeBreadcrumb(pathToChallenge!)} shouldShowSimpleReadSwitch={!pathToChallenge!.book.simpleReadMode} />}
     <ChallengeWorkspace challenge={workspace.challenge} statement={workspace.statement} clue={workspace.clue} challengeIdentifier={workspace.challengeIdentifier} />
   </Stack>

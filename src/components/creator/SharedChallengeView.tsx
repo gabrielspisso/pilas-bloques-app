@@ -1,3 +1,4 @@
+import { Stack } from "@mui/material"
 import { useLoaderData } from "react-router-dom"
 import { ChallengeView } from "../challengeView/ChallengeView"
 import { Header } from "../header/Header"
@@ -8,9 +9,10 @@ import { CreatorViewHeader } from "./Editor/CreatorViewMode"
 export const SharedChallengeView = () => {
     const challenge = useLoaderData() as SerializedChallenge
 
-    return <>
+    // The header sits above the challenge: together they are one window high, not a window plus a header.
+    return <Stack height="100%">
         <Header CenterComponent={<CreatorViewHeader title={challenge?.title} />} />
-        <ChallengeView path={EMBER_IMPORTED_CHALLENGE_PATH} serializedChallenge={challenge} />
-    </>
+        <ChallengeView fill path={EMBER_IMPORTED_CHALLENGE_PATH} serializedChallenge={challenge} />
+    </Stack>
 }
 

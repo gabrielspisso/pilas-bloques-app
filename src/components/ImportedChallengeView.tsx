@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ChallengeView } from "./challengeView/ChallengeView";
 import { Header } from "./header/Header";
 import { SerializedChallenge } from "./serializedChallenge";
-import { Typography } from "@mui/material";
+import { Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { PBreadcrumbs } from "./PBreadcrumbs";
 
@@ -14,10 +14,11 @@ export const ImportedChallengeView = () => {
     const location = useLocation();
     const importedChallenge: SerializedChallenge | undefined = location.state;
 
-    return <>
+    // The header sits above the challenge: together they are one window high, not a window plus a header.
+    return <Stack height="100%">
         <Header CenterComponent={<ImportedChallengeViewBreadcrumb importedChallenge={importedChallenge} />} />
-        <ChallengeView path={EMBER_IMPORTED_CHALLENGE_PATH} serializedChallenge={importedChallenge} />
-    </>
+        <ChallengeView fill path={EMBER_IMPORTED_CHALLENGE_PATH} serializedChallenge={importedChallenge} />
+    </Stack>
 }
 
 const ImportedChallengeViewBreadcrumb = ({ importedChallenge }: { importedChallenge: SerializedChallenge | undefined }) => {
