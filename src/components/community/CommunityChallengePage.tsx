@@ -11,6 +11,7 @@ import { Header, HeaderText } from "../header/Header"
 import { LoginModal } from "../users/login/LoginModal"
 import { BoardThumbnail } from "./BoardThumbnail"
 import { DifficultyChip, RatingSummary } from "./ChallengeCard"
+import { FavoriteButton } from "./FavoriteButton"
 import { COMMUNITY_PATH, downloadCommunityChallenge, isLoggedIn, remixOf, sharedChallengePath, suggestedCategories } from "./community"
 import { PublishDialog } from "./PublishDialog"
 
@@ -90,6 +91,7 @@ export const CommunityChallengePage = () => {
     const [notFound, setNotFound] = useState(false)
     const [failed, setFailed] = useState(false)
     const [rateError, setRateError] = useState(false)
+    const [favoriteError, setFavoriteError] = useState(false)
     const [loginOpen, setLoginOpen] = useState(false)
     const [confirmRemix, setConfirmRemix] = useState(false)
     const [publishOpen, setPublishOpen] = useState(false)
@@ -129,6 +131,19 @@ export const CommunityChallengePage = () => {
         navigate('/creador/editar')
     }
     const remix = () => LocalStorage.getCreatorChallenge() ? setConfirmRemix(true) : openRemix()
+
+    const toggleFavorite = async () => {
+        if (!logged) return setLoginOpen(true)
+        setFavoriteError(false)
+        try {
+            const result = detail.isFavorite
+                ? await PilasBloquesApi.unfavoriteChallenge(detail.sharedId)
+                : await PilasBloquesApi.favoriteChallenge(detail.sharedId)
+            setDetail({ ...detail, isFavorite: result.isFavorite, stats: { ...stats, favoriteCount: result.favoriteCount } })
+        } catch {
+            setFavoriteError(true)
+        }
+    }
 
     const rate = async (stars: number | null) => {
         if (!stars) return
@@ -170,10 +185,12 @@ export const CommunityChallengePage = () => {
                             <Button variant="contained" color="success" startIcon={<PlayArrow />} onClick={play} data-testid="community-play">{t('detail.play')}</Button>
                             <Button variant="outlined" startIcon={<Download />} onClick={() => downloadCommunityChallenge(challenge)} data-testid="community-download">{t('detail.download')}</Button>
                             <Button variant="outlined" startIcon={<Edit />} onClick={remix} data-testid="community-remix">{t('detail.remix')}</Button>
+                            <FavoriteButton isFavorite={detail.isFavorite} onToggle={toggleFavorite} />
                             {detail.isOwner && <Button onClick={() => setPublishOpen(true)} data-testid="community-manage">{t('publish.manage')}</Button>}
                         </Stack>
+                        {favoriteError && <Alert severity="error">{t('favorites.error')}</Alert>}
                         <Typography variant="body2" sx={{ opacity: 0.75 }}>
-                            {[t('plays', { count: stats.plays }), t('downloads', { count: stats.downloads }), t('comments', { count: stats.commentCount })].join(' · ')}
+                            {[t('plays', { count: stats.plays }), t('downloads', { count: stats.downloads }), t('comments', { count: stats.commentCount }), t('favorites.count', { count: stats.favoriteCount })].join(' · ')}
                         </Typography>
                         <Paper variant="outlined" sx={{ p: 2 }}>
                             <Typography variant="subtitle2" component="h2">{t('detail.statement')}</Typography>

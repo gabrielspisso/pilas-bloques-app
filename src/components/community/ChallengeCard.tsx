@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import { CommunityChallengeSummary } from "../../pbApi"
 import { BoardThumbnail } from "./BoardThumbnail"
+import { FavoriteButton } from "./FavoriteButton"
 
 export const RatingSummary = ({ avg, count }: { avg: number, count: number }) => {
     const { t } = useTranslation('community')
@@ -26,9 +27,11 @@ type ChallengeCardProps = {
     to?: string
     /** Extra content under the card (for example, the actions of "My challenges"). */
     footer?: ReactNode
+    /** Shows the heart in the corner. */
+    onToggleFavorite?: () => void
 }
 
-export const ChallengeCard = ({ challenge, to, footer }: ChallengeCardProps) => {
+export const ChallengeCard = ({ challenge, to, footer, onToggleFavorite }: ChallengeCardProps) => {
     const { t } = useTranslation('community')
     const body = <>
         <Box sx={{ p: 1.5, backgroundColor: 'action.hover' }}>
@@ -46,15 +49,19 @@ export const ChallengeCard = ({ challenge, to, footer }: ChallengeCardProps) => 
                     {challenge.categories.map(category => <Chip key={category} size="small" variant="outlined" label={t(`categories.${category}`)} />)}
                 </Stack>
                 <RatingSummary avg={challenge.stats.ratingAvg} count={challenge.stats.ratingCount} />
-                <Stack direction="row" gap={2} sx={{ opacity: 0.75 }}>
+                <Stack direction="row" flexWrap="wrap" gap={2} sx={{ opacity: 0.75 }}>
                     <Stack direction="row" alignItems="center" gap={0.5}><PlayArrow fontSize="small" aria-hidden /><Typography variant="caption">{t('plays', { count: challenge.stats.plays })}</Typography></Stack>
                     <Stack direction="row" alignItems="center" gap={0.5}><ChatBubbleOutline fontSize="small" aria-hidden /><Typography variant="caption">{t('comments', { count: challenge.stats.commentCount })}</Typography></Stack>
+                    <Typography variant="caption">{t('favorites.count', { count: challenge.stats.favoriteCount })}</Typography>
                 </Stack>
             </>}
         </CardContent>
     </>
 
-    return <Card data-testid="community-card" sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+    return <Card data-testid="community-card" sx={{ display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+        {onToggleFavorite && <Box sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1, borderRadius: '50%', backgroundColor: 'background.paper', boxShadow: 1 }}>
+            <FavoriteButton isFavorite={challenge.isFavorite} onToggle={onToggleFavorite} />
+        </Box>}
         {to ? <CardActionArea component={Link} to={to} sx={{ flexGrow: 1, display: 'block' }}>{body}</CardActionArea> : <Box sx={{ flexGrow: 1 }}>{body}</Box>}
         {footer}
     </Card>

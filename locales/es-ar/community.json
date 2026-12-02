@@ -3,7 +3,9 @@
 	"subtitle": "Desafíos que crearon y compartieron docentes. Jugalos, descargalos, calificalos y comentalos.",
 	"tabs": {
 		"explore": "Explorar",
-		"mine": "Mis desafíos"
+		"mine": "Mis desafíos",
+		"label": "Secciones de la comunidad",
+		"favorites": "Favoritos"
 	},
 	"filters": {
 		"search": "Buscar por título o enunciado",
@@ -16,9 +18,11 @@
 		"clear": "Limpiar filtros"
 	},
 	"sorts": {
-		"recent": "Más recientes",
+		"recent": "Más nuevos",
 		"popular": "Más populares",
-		"rating": "Mejor calificados"
+		"rating": "Mejor puntuados",
+		"relevance": "Más relevantes",
+		"oldest": "Más viejos"
 	},
 	"categories": {
 		"basicMoves": "Movimientos básicos",
@@ -105,5 +109,22 @@
 		"published": "Publicado",
 		"notPublished": "Sin publicar",
 		"openLink": "Abrir enlace"
+	},
+	"periods": {
+		"label": "Período",
+		"year": "Anual",
+		"month": "Mensual",
+		"all": "Histórico"
+	},
+	"periodEmpty": "Todavía no hay desafíos publicados en este período.",
+	"periodEmptyAction": "Ver el histórico",
+	"favorites": {
+		"add": "Guardar en favoritos",
+		"remove": "Quitar de favoritos",
+		"count_one": "{{count}} favorito",
+		"count_other": "{{count}} favoritos",
+		"error": "No se pudo actualizar tus favoritos. Probá de nuevo.",
+		"empty": "Todavía no guardaste ningún favorito. Tocá el corazón de un desafío para guardarlo.",
+		"loginTitle": "Iniciá sesión para ver tus favoritos."
 	}
 }

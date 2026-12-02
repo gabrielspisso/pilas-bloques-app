@@ -3,7 +3,9 @@
 	"subtitle": "Desafios criados e compartilhados por professores. Jogue, baixe, avalie e comente.",
 	"tabs": {
 		"explore": "Explorar",
-		"mine": "Meus desafios"
+		"mine": "Meus desafios",
+		"label": "Seções da comunidade",
+		"favorites": "Favoritos"
 	},
 	"filters": {
 		"search": "Buscar por título ou enunciado",
@@ -16,9 +18,11 @@
 		"clear": "Limpar filtros"
 	},
 	"sorts": {
-		"recent": "Mais recentes",
+		"recent": "Mais novos",
 		"popular": "Mais populares",
-		"rating": "Melhor avaliados"
+		"rating": "Melhor avaliados",
+		"relevance": "Mais relevantes",
+		"oldest": "Mais antigos"
 	},
 	"categories": {
 		"basicMoves": "Movimentos básicos",
@@ -105,5 +109,22 @@
 		"published": "Publicado",
 		"notPublished": "Não publicado",
 		"openLink": "Abrir link"
+	},
+	"periods": {
+		"label": "Período",
+		"year": "Anual",
+		"month": "Mensal",
+		"all": "Histórico"
+	},
+	"periodEmpty": "Ainda não há desafios publicados neste período.",
+	"periodEmptyAction": "Ver o histórico",
+	"favorites": {
+		"add": "Salvar nos favoritos",
+		"remove": "Remover dos favoritos",
+		"count_one": "{{count}} favorito",
+		"count_other": "{{count}} favoritos",
+		"error": "Não foi possível atualizar seus favoritos. Tente de novo.",
+		"empty": "Você ainda não salvou nenhum favorito. Toque no coração de um desafio para salvá-lo.",
+		"loginTitle": "Entre para ver seus favoritos."
 	}
 }
