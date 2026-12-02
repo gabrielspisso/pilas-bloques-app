@@ -51,7 +51,7 @@ const challenge: SerializedChallenge = {
 const summary = (overrides: Partial<CommunityChallengeSummary> = {}): CommunityChallengeSummary => ({
     sharedId: '42', title: 'Ensalada de tomates', description: 'Ayudá a Lita', sceneType: 'Lita',
     map: [['A', 'L&T'], ['-', 'E']], scenarios: 1, categories: ['basicMoves', 'repetitions'], difficulty: 'introductory',
-    publishedAt: '2026-11-30T12:00:00.000Z', published: true, isFavorite: false, author: { nickName: 'Profe Ana', avatarURL: null },
+    publishedAt: '2026-11-30T12:00:00.000Z', published: true, isFavorite: false, isMine: false, author: { nickName: 'Profe Ana', avatarURL: null },
     stats: { ratingAvg: 4.5, ratingCount: 2, commentCount: 1, favoriteCount: 0, plays: 7, downloads: 3 },
     ...overrides
 })

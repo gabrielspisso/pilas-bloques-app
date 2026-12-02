@@ -54,6 +54,16 @@ export const downloadCommunityChallenge = (challenge: SerializedChallenge) => {
     if (sharedId) PilasBloquesApi.countChallengeUse(sharedId, 'downloads')
 }
 
+/** Only the fields of the challenge file: the server also stores who owns it and how the community counts it. */
+export const creatorFileOf = (stored: SerializedChallenge): SerializedChallenge => {
+    const { fileVersion, title, statement, scene, toolbox, stepByStep, predefinedSolution, assesments, sharedId } = stored
+    const file: SerializedChallenge = { fileVersion, title, statement, scene, toolbox, sharedId }
+    if (stepByStep !== undefined) file.stepByStep = stepByStep
+    if (predefinedSolution !== undefined) file.predefinedSolution = predefinedSolution
+    if (assesments !== undefined) file.assesments = assesments
+    return file
+}
+
 /**
  * The copy that opens in the creator: without the link of the original (sharing it creates a new one
  * owned by whoever remixes it).

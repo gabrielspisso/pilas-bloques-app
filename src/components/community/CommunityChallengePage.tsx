@@ -13,6 +13,7 @@ import { BoardThumbnail } from "./BoardThumbnail"
 import { DifficultyChip, RatingSummary } from "./ChallengeCard"
 import { FavoriteButton } from "./FavoriteButton"
 import { COMMUNITY_PATH, downloadCommunityChallenge, isLoggedIn, remixOf, sharedChallengePath, suggestedCategories } from "./community"
+import { useEditOwnChallenge } from "./EditOwnChallenge"
 import { PublishDialog } from "./PublishDialog"
 
 const MAX_COMMENT_LENGTH = 500
@@ -92,6 +93,7 @@ export const CommunityChallengePage = () => {
     const [failed, setFailed] = useState(false)
     const [rateError, setRateError] = useState(false)
     const [favoriteError, setFavoriteError] = useState(false)
+    const { edit, dialog: editDialog, failed: editFailed } = useEditOwnChallenge()
     const [loginOpen, setLoginOpen] = useState(false)
     const [confirmRemix, setConfirmRemix] = useState(false)
     const [publishOpen, setPublishOpen] = useState(false)
@@ -186,9 +188,11 @@ export const CommunityChallengePage = () => {
                             <Button variant="outlined" startIcon={<Download />} onClick={() => downloadCommunityChallenge(challenge)} data-testid="community-download">{t('detail.download')}</Button>
                             <Button variant="outlined" startIcon={<Edit />} onClick={remix} data-testid="community-remix">{t('detail.remix')}</Button>
                             <FavoriteButton isFavorite={detail.isFavorite} onToggle={toggleFavorite} />
+                            {detail.isOwner && <Button variant="contained" startIcon={<Edit />} onClick={() => edit(detail.sharedId)} data-testid="community-edit">{t('edit.button')}</Button>}
                             {detail.isOwner && <Button onClick={() => setPublishOpen(true)} data-testid="community-manage">{t('publish.manage')}</Button>}
                         </Stack>
                         {favoriteError && <Alert severity="error">{t('favorites.error')}</Alert>}
+                        {editFailed && <Alert severity="error">{t('edit.error')}</Alert>}
                         <Typography variant="body2" sx={{ opacity: 0.75 }}>
                             {[t('plays', { count: stats.plays }), t('downloads', { count: stats.downloads }), t('comments', { count: stats.commentCount }), t('favorites.count', { count: stats.favoriteCount })].join(' · ')}
                         </Typography>
@@ -220,6 +224,7 @@ export const CommunityChallengePage = () => {
             </Stack>
         </Container>
         <LoginModal open={loginOpen} onClose={() => { setLoginOpen(false); setSession(n => n + 1) }} />
+        {editDialog}
         <Dialog open={confirmRemix} onClose={() => setConfirmRemix(false)}>
             <DialogContent>{t('detail.remixConfirm')}</DialogContent>
             <DialogActions>

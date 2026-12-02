@@ -108,7 +108,8 @@
 		"create": "Criar um desafio",
 		"published": "Publicado",
 		"notPublished": "Não publicado",
-		"openLink": "Abrir link"
+		"openLink": "Abrir link",
+		"yours": "Seu desafio"
 	},
 	"periods": {
 		"label": "Período",
@@ -126,5 +127,13 @@
 		"error": "Não foi possível atualizar seus favoritos. Tente de novo.",
 		"empty": "Você ainda não salvou nenhum favorito. Toque no coração de um desafio para salvá-lo.",
 		"loginTitle": "Entre para ver seus favoritos."
+	},
+	"edit": {
+		"tooltip": "Editar meu desafio",
+		"button": "Editar",
+		"confirm": "Você já tem um desafio no criador. Se abrir este para editá-lo, ele será substituído.",
+		"cancel": "Cancelar",
+		"replace": "Substituir",
+		"error": "Não foi possível abrir o desafio para edição."
 	}
 }

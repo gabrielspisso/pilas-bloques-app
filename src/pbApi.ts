@@ -46,6 +46,8 @@ export type CommunityChallengeSummary = {
   publishedAt: string | null
   published: boolean
   isFavorite: boolean
+  /** The viewer is the author. */
+  isMine: boolean
   author: CommunityAuthor
   stats: CommunityStats
 }

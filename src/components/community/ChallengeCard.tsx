@@ -1,5 +1,5 @@
-import { Box, Card, CardActionArea, CardContent, Chip, Rating, Stack, Typography } from "@mui/material"
-import { PlayArrow, ChatBubbleOutline } from "@mui/icons-material"
+import { Box, Card, CardActionArea, CardContent, Chip, IconButton, Rating, Stack, Tooltip, Typography } from "@mui/material"
+import { ChatBubbleOutline, Edit, PlayArrow } from "@mui/icons-material"
 import { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
@@ -29,9 +29,11 @@ type ChallengeCardProps = {
     footer?: ReactNode
     /** Shows the heart in the corner. */
     onToggleFavorite?: () => void
+    /** Shows the pencil on my own challenges. */
+    onEdit?: () => void
 }
 
-export const ChallengeCard = ({ challenge, to, footer, onToggleFavorite }: ChallengeCardProps) => {
+export const ChallengeCard = ({ challenge, to, footer, onToggleFavorite, onEdit }: ChallengeCardProps) => {
     const { t } = useTranslation('community')
     const body = <>
         <Box sx={{ p: 1.5, backgroundColor: 'action.hover' }}>
@@ -43,6 +45,7 @@ export const ChallengeCard = ({ challenge, to, footer, onToggleFavorite }: Chall
                 {challenge.sceneType} · {t('by', { author: challenge.author.nickName })}
                 {challenge.scenarios > 1 && ` · ${t('scenarios', { count: challenge.scenarios })}`}
             </Typography>
+            {challenge.isMine && <Chip size="small" color="primary" icon={<Edit />} label={t('mine.yours')} sx={{ justifySelf: 'start' }} />}
             {challenge.published && <>
                 <Stack direction="row" flexWrap="wrap" gap={0.5}>
                     <DifficultyChip difficulty={challenge.difficulty} />
@@ -59,6 +62,13 @@ export const ChallengeCard = ({ challenge, to, footer, onToggleFavorite }: Chall
     </>
 
     return <Card data-testid="community-card" sx={{ display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+        {challenge.isMine && onEdit && <Box sx={{ position: 'absolute', top: 8, left: 8, zIndex: 1, borderRadius: '50%', backgroundColor: 'background.paper', boxShadow: 1 }}>
+            <Tooltip title={t('edit.tooltip')}>
+                <IconButton aria-label={t('edit.tooltip')!} data-testid="edit-own" onClick={event => { event.preventDefault(); event.stopPropagation(); onEdit() }}>
+                    <Edit fontSize="inherit" />
+                </IconButton>
+            </Tooltip>
+        </Box>}
         {onToggleFavorite && <Box sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1, borderRadius: '50%', backgroundColor: 'background.paper', boxShadow: 1 }}>
             <FavoriteButton isFavorite={challenge.isFavorite} onToggle={onToggleFavorite} />
         </Box>}

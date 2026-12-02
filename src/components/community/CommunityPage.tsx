@@ -8,6 +8,7 @@ import { Header, HeaderText } from "../header/Header"
 import { LoginModal } from "../users/login/LoginModal"
 import { ChallengeCard } from "./ChallengeCard"
 import { CATEGORIES, DEFAULT_PERIOD, DEFAULT_SORT, DIFFICULTIES, PERIODS, SCENES, SORTS, communityChallengePath, isLoggedIn, sharedChallengePath, suggestedCategories } from "./community"
+import { useEditOwnChallenge } from "./EditOwnChallenge"
 import { CurrentPublication, PublishDialog } from "./PublishDialog"
 
 export const PAGE_SIZE = 12
@@ -86,6 +87,8 @@ const Explore = ({ onLogin, session }: { onLogin: () => void, session: number })
     const { toggle, failed: favoriteFailed } = useFavoriteToggle(onLogin,
         (sharedId, isFavorite, favoriteCount) => setResult(current => current && withFavorite(current, sharedId, isFavorite, favoriteCount)))
 
+    const { edit, dialog: editDialog, failed: editFailed } = useEditOwnChallenge()
+
     const filtering = !!(q || category || difficulty || scene)
     const select = (key: string, label: string, value: string, options: string[], optionLabel: (option: string) => string, allLabel?: string) =>
         <FormControl size="small" sx={{ minWidth: 160, flex: { xs: '1 1 100%', sm: '0 0 auto' } }}>
@@ -114,6 +117,7 @@ const Explore = ({ onLogin, session }: { onLogin: () => void, session: number })
         </Stack>
 
         {favoriteFailed && <Alert severity="error">{t('favorites.error')}</Alert>}
+        {editFailed && <Alert severity="error">{t('edit.error')}</Alert>}
         {failed && <Alert severity="error" action={<Button color="inherit" onClick={() => setAttempt(n => n + 1)}>{t('retry')}</Button>}>{t('loadError')}</Alert>}
         {!failed && !result && <Loading />}
         {result && <>
@@ -123,11 +127,12 @@ const Explore = ({ onLogin, session }: { onLogin: () => void, session: number })
                     ? <Alert severity="info" action={<Button color="inherit" onClick={() => setParam('period', '')} data-testid="community-period-empty-action">{t('periodEmptyAction')}</Button>}>{t('periodEmpty')}</Alert>
                     : <Alert severity="info">{t(filtering ? 'empty' : 'emptyCommunity')}</Alert>
                 : <ChallengeGrid>{result.items.map(challenge => <ChallengeCard key={challenge.sharedId} challenge={challenge} to={communityChallengePath(challenge.sharedId)}
-                    onToggleFavorite={() => toggle(challenge)} />)}</ChallengeGrid>}
+                    onToggleFavorite={() => toggle(challenge)} onEdit={() => edit(challenge.sharedId)} />)}</ChallengeGrid>}
             {result.total > PAGE_SIZE &&
                 <Pagination sx={{ alignSelf: 'center' }} page={page + 1} count={Math.ceil(result.total / PAGE_SIZE)}
                     onChange={(_, value) => setParam('page', value > 1 ? String(value - 1) : '')} />}
         </>}
+        {editDialog}
     </Stack>
 }
 
@@ -153,6 +158,8 @@ const Favorites = ({ onLogin, session }: { onLogin: () => void, session: number 
     const { toggle, failed: favoriteFailed } = useFavoriteToggle(onLogin, sharedId =>
         setResult(current => current && { ...current, items: current.items.filter(item => item.sharedId !== sharedId), total: Math.max(0, current.total - 1) }))
 
+    const { edit, dialog: editDialog, failed: editFailed } = useEditOwnChallenge()
+
     if (!logged) return <Stack alignItems="flex-start" gap={1}>
         <Typography>{t('favorites.loginTitle')}</Typography>
         <Button variant="contained" onClick={onLogin}>{t('detail.login')}</Button>
@@ -162,13 +169,15 @@ const Favorites = ({ onLogin, session }: { onLogin: () => void, session: number 
 
     return <Stack gap={2}>
         {favoriteFailed && <Alert severity="error">{t('favorites.error')}</Alert>}
+        {editFailed && <Alert severity="error">{t('edit.error')}</Alert>}
         {result.items.length === 0
             ? <Alert severity="info">{t('favorites.empty')}</Alert>
             : <>
                 <Typography variant="body2" sx={{ opacity: 0.75 }} role="status">{t('results', { count: result.total })}</Typography>
                 <ChallengeGrid>{result.items.map(challenge => <ChallengeCard key={challenge.sharedId} challenge={challenge} to={communityChallengePath(challenge.sharedId)}
-                    onToggleFavorite={() => toggle(challenge)} />)}</ChallengeGrid>
+                    onToggleFavorite={() => toggle(challenge)} onEdit={() => edit(challenge.sharedId)} />)}</ChallengeGrid>
             </>}
+        {editDialog}
         {result.total > PAGE_SIZE &&
             <Pagination sx={{ alignSelf: 'center' }} page={page + 1} count={Math.ceil(result.total / PAGE_SIZE)}
                 onChange={(_, value) => setParams(value > 1 ? { tab: 'favorites', page: String(value - 1) } : { tab: 'favorites' })} />}
@@ -181,6 +190,7 @@ const Mine = ({ onLogin }: { onLogin: () => void }) => {
     const [failed, setFailed] = useState(false)
     const [editing, setEditing] = useState<{ challenge: CommunityChallengeSummary, suggested: CommunityCategory[] } | null>(null)
     const logged = isLoggedIn()
+    const { edit, dialog: editDialog, failed: editFailed } = useEditOwnChallenge()
 
     useEffect(() => {
         if (!logged) return
@@ -209,8 +219,9 @@ const Mine = ({ onLogin }: { onLogin: () => void }) => {
         }))
 
     return <>
+        {editFailed && <Alert severity="error" sx={{ mb: 2 }}>{t('edit.error')}</Alert>}
         <ChallengeGrid>
-            {items.map(challenge => <ChallengeCard key={challenge.sharedId} challenge={challenge}
+            {items.map(challenge => <ChallengeCard key={challenge.sharedId} challenge={challenge} onEdit={() => edit(challenge.sharedId)}
                 to={challenge.published ? communityChallengePath(challenge.sharedId) : undefined}
                 footer={<CardActions sx={{ flexWrap: 'wrap', gap: 1 }}>
                     <Chip size="small" color={challenge.published ? 'success' : 'default'} label={t(challenge.published ? 'mine.published' : 'mine.notPublished')} />
@@ -220,6 +231,7 @@ const Mine = ({ onLogin }: { onLogin: () => void }) => {
                     </Button>
                 </CardActions>} />)}
         </ChallengeGrid>
+        {editDialog}
         {editing && <PublishDialog open onClose={() => setEditing(null)} sharedId={editing.challenge.sharedId}
             current={editing.challenge.published && editing.challenge.difficulty ? { categories: editing.challenge.categories, difficulty: editing.challenge.difficulty } : null}
             suggested={editing.suggested} onChange={publication => updated(editing.challenge.sharedId, publication)} />}

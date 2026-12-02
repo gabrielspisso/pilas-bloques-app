@@ -38,7 +38,7 @@ const challenge: SerializedChallenge = {
 const summary = (overrides: Partial<CommunityChallengeSummary> = {}): CommunityChallengeSummary => ({
     sharedId: '42', title: 'Ensalada de tomates', description: 'Ayudá a Lita', sceneType: 'Lita',
     map: [['A', 'L&T'], ['-', 'E']], scenarios: 1, categories: ['basicMoves'], difficulty: 'introductory',
-    publishedAt: '2026-11-30T12:00:00.000Z', published: true, isFavorite: false, author: { nickName: 'Profe Ana', avatarURL: null },
+    publishedAt: '2026-11-30T12:00:00.000Z', published: true, isFavorite: false, isMine: false, author: { nickName: 'Profe Ana', avatarURL: null },
     stats: { ratingAvg: 4.5, ratingCount: 2, commentCount: 1, favoriteCount: 3, plays: 7, downloads: 3 },
     ...overrides
 })
@@ -276,5 +276,108 @@ describe('Favorites', () => {
 
         await waitFor(() => expect(heart).toHaveAttribute('aria-pressed', 'true'))
         expect(screen.getByText(new RegExp(text('favorites.count', { count: 4 })))).toBeInTheDocument()
+    })
+})
+
+
+describe('Own challenges', () => {
+    const mine = () => summary({ isMine: true })
+    /** What the server sends for a shared challenge: the file plus fields that only the server uses. */
+    const stored = { ...challenge, _id: 'mongo-id', user: 'u1', publication: { difficulty: 'introductory' }, community: { plays: 7 } }
+    const draft = () => LocalStorage.getCreatorChallenge()
+
+    beforeEach(() => {
+        logIn()
+        api.communityChallenges.mockResolvedValue(page([mine(), summary({ sharedId: '43', title: 'De otra persona' })]))
+        api.getSharedChallenge.mockResolvedValue(stored as any)
+    })
+
+    test('only my cards say so and offer the pencil', async () => {
+        renderCommunity()
+
+        const cards = await screen.findAllByTestId('community-card')
+        expect(within(cards[0]).getByText(text('mine.yours'))).toBeInTheDocument()
+        expect(within(cards[0]).getByRole('button', { name: text('edit.tooltip') })).toBeInTheDocument()
+        expect(within(cards[1]).queryByText(text('mine.yours'))).toBeNull()
+        expect(within(cards[1]).queryByRole('button', { name: text('edit.tooltip') })).toBeNull()
+    })
+
+    test('the pencil opens it in the creator to edit the same challenge, without the server fields', async () => {
+        renderCommunity()
+
+        fireEvent.click(await screen.findByRole('button', { name: text('edit.tooltip') }))
+
+        await waitFor(() => expect(location()).toBe('/creador/editar'))
+        expect(api.getSharedChallenge).toHaveBeenCalledWith('42')
+        expect(draft()).toEqual(challenge)
+        expect(draft()).toHaveProperty('sharedId', '42')
+    })
+
+    test('with another draft in the creator it asks before replacing it', async () => {
+        LocalStorage.saveCreatorChallenge({ ...challenge, sharedId: undefined, title: 'Borrador' })
+        renderCommunity()
+
+        fireEvent.click(await screen.findByRole('button', { name: text('edit.tooltip') }))
+        expect(await screen.findByText(text('edit.confirm'))).toBeInTheDocument()
+        expect(draft()!.title).toBe('Borrador')
+
+        fireEvent.click(screen.getByText(text('edit.cancel')))
+        await waitFor(() => expect(screen.queryByText(text('edit.confirm'))).toBeNull())
+        expect(draft()!.title).toBe('Borrador')
+        expect(location()).toBe('/comunidad')
+
+        fireEvent.click(screen.getByRole('button', { name: text('edit.tooltip') }))
+        fireEvent.click(await screen.findByTestId('edit-replace'))
+        await waitFor(() => expect(location()).toBe('/creador/editar'))
+        expect(draft()!.title).toBe('Ensalada de tomates')
+    })
+
+    test('if that challenge is already the draft, it does not ask', async () => {
+        LocalStorage.saveCreatorChallenge({ ...challenge, title: 'Editado a medias' })
+        renderCommunity()
+
+        fireEvent.click(await screen.findByRole('button', { name: text('edit.tooltip') }))
+
+        await waitFor(() => expect(location()).toBe('/creador/editar'))
+        expect(screen.queryByText(text('edit.confirm'))).toBeNull()
+    })
+
+    test('a failure says so and keeps the draft', async () => {
+        LocalStorage.saveCreatorChallenge({ ...challenge, title: 'Borrador', sharedId: undefined })
+        api.getSharedChallenge.mockRejectedValue(new Error('down'))
+        renderCommunity()
+
+        fireEvent.click(await screen.findByRole('button', { name: text('edit.tooltip') }))
+
+        expect(await screen.findByText(text('edit.error'))).toBeInTheDocument()
+        expect(draft()!.title).toBe('Borrador')
+    })
+
+    test('"My challenges" has the pencil on each one, published or not', async () => {
+        api.myCommunityChallenges.mockResolvedValue({ items: [mine(), summary({ sharedId: '44', title: 'Sin publicar', published: false, isMine: true })] })
+        renderCommunity('?tab=mine')
+
+        expect(await screen.findAllByRole('button', { name: text('edit.tooltip') })).toHaveLength(2)
+    })
+
+    test('the favorites tab marks mine as well', async () => {
+        api.favoriteChallenges.mockResolvedValue(page([summary({ isMine: true, isFavorite: true })]))
+        renderCommunity('?tab=favorites')
+
+        expect(await screen.findByText(text('mine.yours'))).toBeInTheDocument()
+    })
+
+    test('the detail has an Edit button only for the author', async () => {
+        api.communityChallenge.mockResolvedValue(detail({ isOwner: true, isMine: true }))
+        const view = renderAt('/comunidad/42', <CommunityChallengePage />, '/comunidad/:id')
+        fireEvent.click(await screen.findByTestId('community-edit'))
+        await waitFor(() => expect(location()).toBe('/creador/editar'))
+        expect(draft()).toHaveProperty('sharedId', '42')
+        view.unmount()
+
+        api.communityChallenge.mockResolvedValue(detail({ isOwner: false }))
+        renderAt('/comunidad/42', <CommunityChallengePage />, '/comunidad/:id')
+        await screen.findByTestId('favorite-button')
+        expect(screen.queryByTestId('community-edit')).toBeNull()
     })
 })
