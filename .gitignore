@@ -28,3 +28,8 @@ yarn-debug.log*
 yarn-error.log*
 public/libs
 .vscode/settings.json
+
+# site-rips: generated files
+/public/dump
+/site
+/site.zip
