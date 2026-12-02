@@ -5,6 +5,7 @@ import { CreatorContext } from "../../CreatorContext";
 import { ShareButtons, CopyToClipboardButton } from "./ShareModalButtons";
 import { useTranslation } from "react-i18next";
 import ShareIcon from '@mui/icons-material/Share';
+import { CommunityPublishSection } from "../../../../community/CommunityPublishSection";
 
 export const ShareButton = () => {
 
@@ -55,6 +56,7 @@ export const ShareModal = () => {
             : <></>
         }
         <ShareButtons />
+        <CommunityPublishSection sharedId={sharedId} />
     </Stack>
 }
 

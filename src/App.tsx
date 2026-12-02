@@ -23,6 +23,8 @@ import { PilasBloquesApi } from './pbApi';
 import { ChallengeView } from './components/challengeView/ChallengeView';
 import { PBSession } from './pbSession';
 import { PBD_PATH, PBDView } from './components/pbd/PBDView'; // FIX TEMPORAL PBD
+import { CommunityPage } from './components/community/CommunityPage';
+import { CommunityChallengePage } from './components/community/CommunityChallengePage';
 
 const AnalyticsComponent = () => {
   const location = useLocation();
@@ -106,6 +108,16 @@ const router = createHashRouter([{
   {
     path: "/registrar",
     element: <Register/>
+  },
+  {
+    path: "/comunidad",
+    element: <CommunityPage/>,
+    errorElement: <PBError />
+  },
+  {
+    path: "/comunidad/:id",
+    element: <CommunityChallengePage/>,
+    errorElement: <PBError />
   },
   {
     path: "/creador/seleccionar",

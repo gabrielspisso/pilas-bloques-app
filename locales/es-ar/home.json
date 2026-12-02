@@ -8,7 +8,8 @@
 		"intermediate": "Intermedio",
 		"advanced": "Avanzado",
 		"import": "Importá tu desafío",
-		"creator": "Creá tu desafío"
+		"creator": "Creá tu desafío",
+		"community": "Desafíos de la comunidad"
 	},
 	"header": "Una herramienta para aprender a programar",
 	"importPngNoData": "Esta imagen no trae un desafío guardado. Puede que no se haya exportado desde Pilas Bloques o que se haya recomprimido o capturado.",
